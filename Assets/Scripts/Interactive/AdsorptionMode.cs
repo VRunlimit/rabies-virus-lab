@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 
@@ -182,8 +183,14 @@ public class AdsorptionMode : MonoBehaviour
     public void TogglePause()
     {
         if (!IsActive) return;
+        ClearUiSelection();
         if (AudioManager.Instance != null) AudioManager.Instance.PlayUiClick();
         SetPaused(!IsPaused);
+    }
+
+    private static void ClearUiSelection()
+    {
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void Restart()
@@ -237,6 +244,7 @@ public class AdsorptionMode : MonoBehaviour
             _resumeAfterInfo = false;
         }
         _infoOpen = true;
+        ClearUiSelection();
         infoPanel.Show(stageInfos[step], "ЭТАП " + (step + 1) + " ИЗ " + stageInfos.Length);
         SetControlsVisible(false);
     }

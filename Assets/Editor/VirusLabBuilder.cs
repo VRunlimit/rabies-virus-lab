@@ -70,6 +70,7 @@ public static class VirusLabBuilder
 
         CleanupOldAssets();
         ConfigureUrpAssets();
+        OptimizeEnvironmentTextures();
         BuildEnvironment();
 
         Sprite icEnvelope = EnsureIconSprite("icon_part_envelope", SdEnvelopeIcon);
@@ -335,9 +336,9 @@ public static class VirusLabBuilder
         exploder.parts = new[]
         {
             new VirionExploder.Part { target = envelopeGO.transform, offset = new Vector3(0f, 0.165f, 0f), scale = 1f },
-            new VirionExploder.Part { target = matrixGO.transform, offset = new Vector3(0.185f, -0.035f, 0f), scale = 1f },
+            new VirionExploder.Part { target = matrixGO.transform, offset = new Vector3(0.13f, -0.02f, 0f), scale = 1f },
             new VirionExploder.Part { target = capsidGroup, offset = new Vector3(0f, -0.155f, 0f), scale = 1f },
-            new VirionExploder.Part { target = spikesGO.transform, offset = new Vector3(-0.205f, 0.008f, 0f), scale = 1f },
+            new VirionExploder.Part { target = spikesGO.transform, offset = new Vector3(-0.07f, 0.02f, 0f), scale = 1f },
             new VirionExploder.Part { target = nGO.transform, offset = new Vector3(0f, 0.078f, 0f), scale = 1f },
             new VirionExploder.Part { target = rnaGO.transform, offset = new Vector3(0f, 0f, 0f), scale = 1f },
             new VirionExploder.Part { target = pGO.transform, offset = new Vector3(-0.06f, -0.04f, 0.045f), scale = 1f },
@@ -1307,12 +1308,8 @@ public static class VirusLabBuilder
         VolumeProfile profile = ScriptableObject.CreateInstance<VolumeProfile>();
         AssetDatabase.CreateAsset(profile, profilePath);
 
-        Bloom bloom = AddVolumeComponent<Bloom>(profile);
-        bloom.threshold.Override(0.85f);
-        bloom.intensity.Override(0.7f);
-        bloom.scatter.Override(0.55f);
-        bloom.tint.Override(new Color(0.95f, 1f, 0.98f, 1f));
-
+        // Bloom removed: it is a multi-pass GPU-heavy effect and was the main source of
+        // startup hitching and fan noise on WebGL laptops.
         Vignette vig = AddVolumeComponent<Vignette>(profile);
         vig.intensity.Override(0.34f);
         vig.smoothness.Override(0.45f);
@@ -1327,11 +1324,7 @@ public static class VirusLabBuilder
         Tonemapping tm = AddVolumeComponent<Tonemapping>(profile);
         tm.mode.Override(TonemappingMode.ACES);
 
-        WhiteBalance wb = AddVolumeComponent<WhiteBalance>(profile);
-        wb.temperature.Override(-10f);
-        wb.tint.Override(-6f);
-
-        // Chromatic aberration removed: one less full-screen pass for WebGL.
+        // White balance and chromatic aberration removed: fewer full-screen passes for WebGL.
         foreach (VolumeComponent vc in profile.components)
             if (vc != null) EditorUtility.SetDirty(vc);
 
@@ -1351,6 +1344,44 @@ public static class VirusLabBuilder
         comp.hideFlags = HideFlags.HideInInspector | HideFlags.HideInHierarchy;
         AssetDatabase.AddObjectToAsset(comp, profile);
         return comp;
+    }
+
+    private static void OptimizeEnvironmentTextures()
+    {
+        // The room kit ships 2048 px textures that WebGL compiles to ASTC 6x6, which desktop
+        // browsers cannot sample natively and decompress on CPU at startup (long freezes and
+        // high memory use). Use DXT5 at 512 px for WebGL instead: fast upload, small memory.
+        string[] roots =
+        {
+            "Assets/LabEnvironment/3D Scifi Kit Starter Kit_HD/Textures",
+            "Assets/Textures"
+        };
+        int optimized = 0;
+        foreach (string root in roots)
+        {
+            if (!AssetDatabase.IsValidFolder(root)) continue;
+            string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { root });
+            foreach (string guid in guids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) continue;
+                TextureImporterPlatformSettings ps = importer.GetPlatformTextureSettings("WebGL");
+                if (ps.overridden && ps.maxTextureSize == 512 &&
+                    ps.format == TextureImporterFormat.DXT5 &&
+                    ps.textureCompression == TextureImporterCompression.Compressed)
+                    continue;
+                ps.name = "WebGL";
+                ps.overridden = true;
+                ps.maxTextureSize = 512;
+                ps.textureCompression = TextureImporterCompression.Compressed;
+                ps.format = TextureImporterFormat.DXT5;
+                importer.SetPlatformTextureSettings(ps);
+                importer.SaveAndReimport();
+                optimized++;
+            }
+        }
+        if (optimized > 0) Debug.Log("VirusLabBuilder: optimized WebGL textures = " + optimized);
     }
 
     private static void ConfigureUrpAssets()
