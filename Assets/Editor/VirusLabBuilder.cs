@@ -1360,6 +1360,7 @@ public static class VirusLabBuilder
         foreach (string root in roots)
         {
             if (!AssetDatabase.IsValidFolder(root)) continue;
+            int targetSize = root.Contains("LabEnvironment") ? 256 : 512;
             string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { root });
             foreach (string guid in guids)
             {
@@ -1367,13 +1368,13 @@ public static class VirusLabBuilder
                 TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
                 if (importer == null) continue;
                 TextureImporterPlatformSettings ps = importer.GetPlatformTextureSettings("WebGL");
-                if (ps.overridden && ps.maxTextureSize == 512 &&
+                if (ps.overridden && ps.maxTextureSize == targetSize &&
                     ps.format == TextureImporterFormat.DXT5 &&
                     ps.textureCompression == TextureImporterCompression.Compressed)
                     continue;
                 ps.name = "WebGL";
                 ps.overridden = true;
-                ps.maxTextureSize = 512;
+                ps.maxTextureSize = targetSize;
                 ps.textureCompression = TextureImporterCompression.Compressed;
                 ps.format = TextureImporterFormat.DXT5;
                 importer.SetPlatformTextureSettings(ps);
@@ -1522,7 +1523,9 @@ public static class VirusLabBuilder
             return null;
         }
 
-        TMP_FontAsset fa = TMP_FontAsset.CreateFontAsset(src, 96, 10, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 2048, 2048, AtlasPopulationMode.Dynamic, true);
+        // 64 px SDF atlas at 1024x1024 is sharp enough for 15-40 px UI text and
+        // shrinks the font asset in the WebGL build by roughly 4x.
+        TMP_FontAsset fa = TMP_FontAsset.CreateFontAsset(src, 64, 8, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 1024, 1024, AtlasPopulationMode.Dynamic, true);
         if (fa == null) return null;
 
         fa.name = "LiberationSans Cyrillic SDF";
@@ -2164,6 +2167,7 @@ public static class VirusLabBuilder
     {
         EditorSceneManager.SaveOpenScenes();
         PlayerSettings.WebGL.decompressionFallback = true;
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
         var opts = new BuildPlayerOptions
         {
             scenes = new[] { ScenePath },
