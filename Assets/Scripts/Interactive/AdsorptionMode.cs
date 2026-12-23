@@ -21,10 +21,13 @@ public class AdsorptionMode : MonoBehaviour
     public HotspotData[] stageInfos;
     public Button pauseButton;
     public TextMeshProUGUI pauseLabel;
+    public Image pauseIcon;
+    public Sprite pauseSprite;
+    public Sprite resumeSprite;
     public Button stepButton;
     public Button restartButton;
     public OrbitCamera orbit;
-    public Vector3 focusOffset = new Vector3(-0.14f, 0f, 0f);
+    public Vector3 focusOffset = new Vector3(-0.22f, 0f, 0f);
     public float focusExtraDistance = 0.16f;
 
     public Vector3 virionNeutralPosition = new Vector3(0f, 0f, 0f);
@@ -209,6 +212,11 @@ public class AdsorptionMode : MonoBehaviour
     private void UpdatePauseLabel()
     {
         if (pauseLabel != null) pauseLabel.text = IsPaused ? ResumeText : PauseText;
+        if (pauseIcon != null)
+        {
+            Sprite sprite = IsPaused ? resumeSprite : pauseSprite;
+            if (sprite != null && pauseIcon.sprite != sprite) pauseIcon.sprite = sprite;
+        }
         SetControlsVisible(IsActive && !_infoOpen);
     }
 

@@ -334,14 +334,14 @@ public static class VirusLabBuilder
         if (exploder == null) exploder = virusRootGO.AddComponent<VirionExploder>();
         exploder.parts = new[]
         {
-            new VirionExploder.Part { target = envelopeGO.transform, offset = new Vector3(0f, 0.125f, 0f), scale = 1f },
-            new VirionExploder.Part { target = matrixGO.transform, offset = new Vector3(0.135f, -0.025f, 0f), scale = 1f },
-            new VirionExploder.Part { target = capsidGroup, offset = new Vector3(0f, -0.125f, 0f), scale = 1f },
-            new VirionExploder.Part { target = spikesGO.transform, offset = new Vector3(-0.14f, 0.005f, 0f), scale = 1f },
-            new VirionExploder.Part { target = nGO.transform, offset = new Vector3(0f, 0.065f, 0f), scale = 1f },
+            new VirionExploder.Part { target = envelopeGO.transform, offset = new Vector3(0f, 0.165f, 0f), scale = 1f },
+            new VirionExploder.Part { target = matrixGO.transform, offset = new Vector3(0.185f, -0.035f, 0f), scale = 1f },
+            new VirionExploder.Part { target = capsidGroup, offset = new Vector3(0f, -0.155f, 0f), scale = 1f },
+            new VirionExploder.Part { target = spikesGO.transform, offset = new Vector3(-0.205f, 0.008f, 0f), scale = 1f },
+            new VirionExploder.Part { target = nGO.transform, offset = new Vector3(0f, 0.078f, 0f), scale = 1f },
             new VirionExploder.Part { target = rnaGO.transform, offset = new Vector3(0f, 0f, 0f), scale = 1f },
-            new VirionExploder.Part { target = pGO.transform, offset = new Vector3(-0.06f, -0.015f, 0.02f), scale = 1f },
-            new VirionExploder.Part { target = lGO.transform, offset = new Vector3(0.06f, -0.02f, 0.02f), scale = 1f }
+            new VirionExploder.Part { target = pGO.transform, offset = new Vector3(-0.06f, -0.04f, 0.045f), scale = 1f },
+            new VirionExploder.Part { target = lGO.transform, offset = new Vector3(0.07f, -0.055f, 0.055f), scale = 1f }
         };
         exploder.duration = 0.7f;
         EditorUtility.SetDirty(exploder);
@@ -366,7 +366,7 @@ public static class VirusLabBuilder
         adsorption.dimpleRadius = 0.075f;
         adsorption.dimpleDepth = 0.09f;
         adsorption.dimpleGateMinX = -0.18f;
-        adsorption.focusOffset = new Vector3(-0.14f, 0f, 0f);
+        adsorption.focusOffset = new Vector3(-0.22f, 0f, 0f);
         adsorption.focusExtraDistance = 0.16f;
         adsorption.approachDuration = 2.2f;
         adsorption.receptorBindDelay = 0.35f;
@@ -441,6 +441,9 @@ public static class VirusLabBuilder
         });
         Sprite iconVirus = EnsureIconSprite("icon_virus", SdVirusIcon);
         Sprite iconMolecule = EnsureIconSprite("icon_molecule", SdMoleculeIcon);
+        Sprite iconRestart = EnsureIconSprite("icon_restart", SdRestartIcon);
+        Sprite iconPause = EnsureIconSprite("icon_pause", SdPauseIcon);
+        Sprite iconPlay = EnsureIconSprite("icon_play", SdPlayIcon);
 
         DestroyAllByName("ToolsPanel");
         DestroyAllByName("ModeDock");
@@ -532,21 +535,16 @@ public static class VirusLabBuilder
         TextMeshProUGUI statusHint = NewTmp(statusGO.transform, "StatusHint_Txt", "Нажмите на описание, чтобы узнать подробнее об этапе", font, 17f, TextMutedColor, TextAlignmentOptions.Center);
         Place(statusHint, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 14f), new Vector2(1000f, 22f));
 
-        // ================= Adsorption playback controls (big, bottom-centre above the dock) =================
+        // ================= Adsorption playback controls (same look as mode buttons) =================
         DestroyAllByName("PlaybackControls");
         GameObject playGO = new GameObject("PlaybackControls", typeof(RectTransform));
         playGO.transform.SetParent(canvasT, false);
-        Place(playGO, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 286f), new Vector2(560f, 84f));
-        StyleImage(playGO, panelSprite, StatusBgColor, true, true);
+        Place(playGO, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 286f), new Vector2(572f, 102f));
 
-        restartButton = CreateControlButton(playGO.transform, "Restart_Btn", "Заново", 28f, 190f, 84f, smSprite, font, new Vector2(0f, 0.5f), new Vector2(18f, 0f));
-        pauseButton = CreateControlButton(playGO.transform, "Pause_Btn", "Пауза", 28f, 220f, 84f, smSprite, font, new Vector2(0f, 0.5f), new Vector2(218f, 0f));
+        restartButton = CreateModeLikeButton(playGO.transform, "Restart_Btn", "Заново", iconRestart, smSprite, font, new Vector2(0f, 0.5f), new Vector2(24f, 0f), 252f, 78f);
+        pauseButton = CreateModeLikeButton(playGO.transform, "Pause_Btn", "Пауза", iconPause, smSprite, font, new Vector2(0f, 0.5f), new Vector2(296f, 0f), 252f, 78f);
 
         pauseLabel = pauseButton.GetComponentInChildren<TextMeshProUGUI>();
-
-        DestroyAllByName("PlaybackHint_Txt");
-        TextMeshProUGUI playbackHint = NewTmp(playGO.transform, "PlaybackHint_Txt", "Пробел", font, 20f, TextMutedColor, TextAlignmentOptions.Center);
-        Place(playbackHint, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(452f, 0f), new Vector2(108f, 50f));
 
         playGO.SetActive(false);
 
@@ -853,7 +851,38 @@ public static class VirusLabBuilder
         return d;
     }
 
-    private static Button CreateControlButton(Transform parent, string goName, string label, float fontSize, float width, float height, Sprite bgSprite, TMP_FontAsset font, Vector2 anchor, Vector2 pos)
+    private static float SdRestartIcon(float x, float y)
+    {
+        // clockwise circular arrow
+        float cx = 64f, cy = 64f, r = 30f;
+        float dx = x - cx, dy = y - cy;
+        float ang = Mathf.Atan2(dy, dx);
+        float d = SdRing(x, y, cx, cy, r, 4.6f);
+        // cut a gap in the upper-right quadrant
+        bool inGap = ang > -1.15f && ang < 0.05f && Mathf.Abs(dx) + Mathf.Abs(dy) > 8f;
+        if (inGap) d = 100f;
+        // arrow head at top of the ring, pointing right
+        d = Mathf.Min(d, SdSegment(x, y, cx + 2f, cy - r - 10f, cx + 20f, cy - r, 4.2f));
+        d = Mathf.Min(d, SdSegment(x, y, cx + 20f, cy - r, cx + 2f, cy - r + 10f, 4.2f));
+        return d;
+    }
+
+    private static float SdPauseIcon(float x, float y)
+    {
+        float d = SdSegment(x, y, 48f, 38f, 48f, 90f, 7f);
+        d = Mathf.Min(d, SdSegment(x, y, 80f, 38f, 80f, 90f, 7f));
+        return d;
+    }
+
+    private static float SdPlayIcon(float x, float y)
+    {
+        float d = SdSegment(x, y, 47f, 36f, 47f, 92f, 4.6f);
+        d = Mathf.Min(d, SdSegment(x, y, 47f, 36f, 90f, 64f, 4.6f));
+        d = Mathf.Min(d, SdSegment(x, y, 90f, 64f, 47f, 92f, 4.6f));
+        return d;
+    }
+
+    private static Button CreateModeLikeButton(Transform parent, string goName, string label, Sprite iconSprite, Sprite bgSprite, TMP_FontAsset font, Vector2 anchor, Vector2 pos, float width, float height)
     {
         GameObject go = new GameObject(goName, typeof(RectTransform));
         go.transform.SetParent(parent, false);
@@ -867,17 +896,30 @@ public static class VirusLabBuilder
 
         Button btn = go.AddComponent<Button>();
         btn.targetGraphic = bg;
+        btn.transition = Selectable.Transition.ColorTint;
         btn.navigation = new Navigation { mode = Navigation.Mode.None };
         ColorBlock cb = btn.colors;
         cb.normalColor = Color.white;
-        cb.highlightedColor = new Color(0.78f, 1f, 0.92f, 1f);
-        cb.pressedColor = new Color(0.62f, 0.92f, 0.8f, 1f);
+        cb.highlightedColor = new Color(1.25f, 1.45f, 1.38f, 1f);
+        cb.pressedColor = new Color(0.78f, 1.05f, 0.98f, 1f);
         cb.selectedColor = Color.white;
         cb.fadeDuration = 0.08f;
         btn.colors = cb;
 
-        TextMeshProUGUI txt = NewTmp(go.transform, "Label", label, font, fontSize, Color.white, TextAlignmentOptions.Center);
-        Place(txt, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+        if (iconSprite != null)
+        {
+            GameObject iconGO = new GameObject("Icon", typeof(RectTransform));
+            iconGO.transform.SetParent(go.transform, false);
+            Image icon = iconGO.AddComponent<Image>();
+            icon.sprite = iconSprite;
+            icon.color = IconNormalColor;
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            Place(iconGO, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(20f, 0f), new Vector2(38f, 38f));
+        }
+
+        TextMeshProUGUI txt = NewTmp(go.transform, "Label", label, font, 25f, LabelNormalColor, TextAlignmentOptions.Left);
+        Place(txt, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(70f, 0f), new Vector2(width - 86f, 56f));
         txt.raycastTarget = false;
         txt.enableAutoSizing = false;
         return btn;
@@ -1017,6 +1059,10 @@ public static class VirusLabBuilder
             };
             adsorption.pauseButton = pauseButton;
             adsorption.pauseLabel = pauseLabel;
+            Transform pauseIconT = pauseButton != null ? pauseButton.transform.Find("Icon") : null;
+            adsorption.pauseIcon = pauseIconT != null ? pauseIconT.GetComponent<Image>() : null;
+            adsorption.pauseSprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteDir + "/icon_pause.png");
+            adsorption.resumeSprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteDir + "/icon_play.png");
             adsorption.stepButton = statusButton;
             adsorption.restartButton = restartButton;
             adsorption.orbit = orbit;
@@ -1285,9 +1331,7 @@ public static class VirusLabBuilder
         wb.temperature.Override(-10f);
         wb.tint.Override(-6f);
 
-        ChromaticAberration ch = AddVolumeComponent<ChromaticAberration>(profile);
-        ch.intensity.Override(0.14f);
-
+        // Chromatic aberration removed: one less full-screen pass for WebGL.
         foreach (VolumeComponent vc in profile.components)
             if (vc != null) EditorUtility.SetDirty(vc);
 
@@ -2130,6 +2174,26 @@ public static class VirusLabBuilder
   <canvas id=""unity-canvas"" tabindex=""-1""></canvas>
   <div id=""loading""><div>Загрузка модели…</div><div class=""bar""><div class=""fill"" id=""fill""></div></div></div>
   <div id=""error""></div>
+  <script>
+    // Cap requestAnimationFrame at ~60 FPS: on 120/144 Hz laptops WebGL otherwise renders every refresh and heats up the GPU.
+    (function () {
+      var nativeRaf = window.requestAnimationFrame.bind(window);
+      var frameMs = 1000 / 60;
+      var last = 0;
+      window.requestAnimationFrame = function (callback) {
+        return nativeRaf(function (ts) {
+          if (last === 0) { last = ts; callback(ts); return; }
+          var elapsed = ts - last;
+          if (elapsed >= frameMs - 0.5) {
+            last = ts - (elapsed % frameMs);
+            callback(ts);
+          } else {
+            window.requestAnimationFrame(callback);
+          }
+        });
+      };
+    })();
+  </script>
   <script src=""Build/WebGL.loader.js""></script>
   <script>
     var canvas = document.querySelector('#unity-canvas');
@@ -2157,7 +2221,7 @@ public static class VirusLabBuilder
         companyName: 'DefaultCompany',
         productName: 'Virus',
         productVersion: '0.1.0',
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.25)
       }, function (progress) { fill.style.width = Math.round(progress * 100) + '%'; })
       .then(function (unityInstance) {
         window.unityInstance = unityInstance;
