@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -16,35 +16,36 @@ public class AdaptivePerformance : MonoBehaviour
         }
     }
 
-    // Quality ladder from best to worst: the last step also disables post-processing.
+    // Quality ladder from best to worst: post-processing is switched off only at the low end.
     private static readonly QualityState[] States =
     {
         new QualityState(1.00f, true),
-        new QualityState(0.85f, true),
-        new QualityState(0.72f, true),
-        new QualityState(0.60f, true),
-        new QualityState(0.50f, true),
-        new QualityState(0.50f, false),
-        new QualityState(0.42f, false),
-        new QualityState(0.35f, false)
+        new QualityState(0.90f, true),
+        new QualityState(0.80f, true),
+        new QualityState(0.70f, true),
+        new QualityState(0.62f, true),
+        new QualityState(0.55f, false),
+        new QualityState(0.48f, false),
+        new QualityState(0.42f, false)
     };
 
-    private const int StartState = 1;
-    private const float SampleWindow = 1.2f;
-    private const float Warmup = 2.8f;
-    private const float LowFps = 50f;
-    private const float HighFps = 58f;
-    private const int LowWindowsToStepDown = 2;
-    private const int HighWindowsToStepUp = 3;
-    private const float HitchThreshold = 0.2f;
+    // Start at full resolution: capable hardware should stay sharp, weaker devices step down smoothly.
+    private const int StartState = 0;
+    private const float SampleWindow = 1.5f;
+    private const float Warmup = 4.0f;
+    private const float LowFps = 42f;
+    private const float SevereLowFps = 25f;
+    private const float HighFps = 57f;
+    private const int LowWindowsToStepDown = 3;
+    private const int SevereLowWindowsToStepDown = 2;
+    private const int HighWindowsToStepUp = 5;
+    private const float HitchThreshold = 0.25f;
     private const float HiddenFrameLimit = 0.4f;
-    private const float ChangeCooldown = 1.2f;
-    private const float FastDropFps = 30f;
+    private const float ChangeCooldown = 2.0f;
 
     private UniversalRenderPipelineAsset _urp;
     private UniversalAdditionalCameraData _camData;
     private int _state = StartState;
-    private int _blockedAbove = States.Length;
     private bool _logPerf;
     private float _warmupLeft = Warmup;
     private float _cooldownLeft;
@@ -131,6 +132,8 @@ public class AdaptivePerformance : MonoBehaviour
         _frames = 0;
         _maxFrame = 0f;
 
+        // A single hitch (GC, mode switch, panel open) discards the window
+        // instead of counting as sustained low performance.
         bool dirty = worst > HitchThreshold;
         if (dirty)
         {
@@ -154,12 +157,13 @@ public class AdaptivePerformance : MonoBehaviour
     {
         if (fps < LowFps)
         {
-            _lowCount++;
             _highCount = 0;
-            if (_lowCount >= LowWindowsToStepDown)
+            _lowCount++;
+            int windowsNeeded = fps < SevereLowFps ? SevereLowWindowsToStepDown : LowWindowsToStepDown;
+            if (_lowCount >= windowsNeeded)
             {
                 _lowCount = 0;
-                StepDown(fps);
+                StepDown();
             }
             return;
         }
@@ -168,7 +172,7 @@ public class AdaptivePerformance : MonoBehaviour
         {
             _highCount++;
             _lowCount = 0;
-            if (_highCount >= HighWindowsToStepUp)
+            if (_highCount >= HighWindowsToStepUp && _state > 0)
             {
                 _highCount = 0;
                 StepUp();
@@ -181,20 +185,16 @@ public class AdaptivePerformance : MonoBehaviour
         _highCount = 0;
     }
 
-    private void StepDown(float fps)
+    private void StepDown()
     {
         if (_state >= States.Length - 1) return;
-        if (_state < _blockedAbove) _blockedAbove = _state;
-        int next = _state + 1;
-        if (fps < FastDropFps && next < States.Length - 1) next++;
-        ApplyState(next, true);
+        ApplyState(_state + 1, true);
     }
 
     private void StepUp()
     {
-        int candidate = _state - 1;
-        if (candidate < 0 || candidate >= _blockedAbove) return;
-        ApplyState(candidate, true);
+        if (_state <= 0) return;
+        ApplyState(_state - 1, true);
     }
 
     private void ApplyState(int index, bool withCooldown)
@@ -203,11 +203,18 @@ public class AdaptivePerformance : MonoBehaviour
         QualityState state = States[index];
         if (_urp != null) _urp.renderScale = state.scale;
         if (_camData != null) _camData.renderPostProcessing = state.post;
-        if (withCooldown) _cooldownLeft = ChangeCooldown;
-        _accum = 0f;
-        _frames = 0;
-        _maxFrame = 0f;
-        _lowCount = 0;
-        _highCount = 0;
+        if (withCooldown)
+        {
+            _cooldownLeft = ChangeCooldown;
+            ResetSampling(0.4f);
+        }
+        else
+        {
+            _accum = 0f;
+            _frames = 0;
+            _maxFrame = 0f;
+            _lowCount = 0;
+            _highCount = 0;
+        }
     }
 }

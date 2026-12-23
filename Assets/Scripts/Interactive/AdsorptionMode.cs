@@ -60,6 +60,7 @@ public class AdsorptionMode : MonoBehaviour
     private Vector3 _endosomeBaseScale;
     private Renderer _endosomeRenderer;
     private MaterialPropertyBlock _block;
+    private Transform _controlsRoot;
 
     private bool _infoOpen;
     private bool _resumeAfterInfo;
@@ -122,6 +123,7 @@ public class AdsorptionMode : MonoBehaviour
             _endosomeRenderer = endosome.GetComponent<Renderer>();
         }
 
+        _controlsRoot = pauseButton != null ? pauseButton.transform.parent : null;
         if (pauseButton != null) pauseButton.onClick.AddListener(TogglePause);
         if (stepButton != null) stepButton.onClick.AddListener(OpenStepInfo);
         if (restartButton != null) restartButton.onClick.AddListener(Restart);
@@ -142,8 +144,7 @@ public class AdsorptionMode : MonoBehaviour
         if (active == IsActive && _routine != null) return;
 
         IsActive = active;
-        Transform controls = pauseButton != null ? pauseButton.transform.parent : null;
-        if (controls != null) controls.gameObject.SetActive(active);
+        SetControlsVisible(active && !_infoOpen);
         if (active)
         {
             SetPaused(false);
@@ -158,11 +159,21 @@ public class AdsorptionMode : MonoBehaviour
                 StopCoroutine(_routine);
                 _routine = null;
             }
-            if (_infoOpen && infoPanel != null) infoPanel.Hide();
+            if (_infoOpen && infoPanel != null)
+            {
+                _infoOpen = false;
+                infoPanel.Hide();
+            }
             _infoOpen = false;
             _resumeAfterInfo = false;
             ResetNow();
         }
+    }
+
+    private void SetControlsVisible(bool visible)
+    {
+        if (_controlsRoot == null) return;
+        if (_controlsRoot.gameObject.activeSelf != visible) _controlsRoot.gameObject.SetActive(visible);
     }
 
     public void TogglePause()
@@ -198,11 +209,7 @@ public class AdsorptionMode : MonoBehaviour
     private void UpdatePauseLabel()
     {
         if (pauseLabel != null) pauseLabel.text = IsPaused ? ResumeText : PauseText;
-        if (pauseButton != null)
-        {
-            Transform controls = pauseButton.transform.parent;
-            if (controls != null && controls.gameObject.activeSelf != IsActive) controls.gameObject.SetActive(IsActive);
-        }
+        SetControlsVisible(IsActive && !_infoOpen);
     }
 
     public void OpenStepInfo()
@@ -223,12 +230,14 @@ public class AdsorptionMode : MonoBehaviour
         }
         _infoOpen = true;
         infoPanel.Show(stageInfos[step], "ЭТАП " + (step + 1) + " ИЗ " + stageInfos.Length);
+        SetControlsVisible(false);
     }
 
     private void HandleInfoClosed()
     {
         if (!_infoOpen) return;
         _infoOpen = false;
+        if (IsActive) SetControlsVisible(true);
         if (_resumeAfterInfo && IsActive)
         {
             _resumeAfterInfo = false;
@@ -239,6 +248,7 @@ public class AdsorptionMode : MonoBehaviour
     private void Update()
     {
         if (!IsActive) return;
+        if (_infoOpen) return;
         if (Input.GetKeyDown(KeyCode.Space)) TogglePause();
     }
 
@@ -258,8 +268,7 @@ public class AdsorptionMode : MonoBehaviour
         if (membraneRoot != null) membraneRoot.gameObject.SetActive(true);
         if (ui != null) ui.ShowStatus(true);
         if (orbit != null) orbit.SetFocus(focusOffset, focusExtraDistance);
-        Transform controls = pauseButton != null ? pauseButton.transform.parent : null;
-        if (controls != null && !controls.gameObject.activeSelf) controls.gameObject.SetActive(true);
+        SetControlsVisible(true);
 
         SetStatus("1 из 6 · Вирус подплывает к нервной клетке", 0);
         if (virion != null)
