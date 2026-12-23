@@ -16,32 +16,33 @@ public class AdaptivePerformance : MonoBehaviour
         }
     }
 
-    // Quality ladder from best to worst: post-processing is switched off only at the low end.
+    // Gentle ladder: the first steps only trim 5-10% of the render resolution,
+    // so the image stays sharp during normal inspection. Post-processing is
+    // disabled only at the lowest states.
     private static readonly QualityState[] States =
     {
         new QualityState(1.00f, true),
+        new QualityState(0.95f, true),
         new QualityState(0.90f, true),
-        new QualityState(0.80f, true),
-        new QualityState(0.70f, true),
-        new QualityState(0.62f, true),
-        new QualityState(0.55f, false),
-        new QualityState(0.48f, false),
-        new QualityState(0.42f, false)
+        new QualityState(0.85f, true),
+        new QualityState(0.80f, false),
+        new QualityState(0.72f, false),
+        new QualityState(0.64f, false)
     };
 
-    // Start at full resolution: capable hardware should stay sharp, weaker devices step down smoothly.
+    // Never start below full resolution; quality is reduced only after sustained low FPS.
     private const int StartState = 0;
-    private const float SampleWindow = 1.5f;
-    private const float Warmup = 4.0f;
-    private const float LowFps = 42f;
-    private const float SevereLowFps = 25f;
+    private const float SampleWindow = 2.0f;
+    private const float Warmup = 5.0f;
+    private const float LowFps = 40f;
+    private const float SevereLowFps = 24f;
     private const float HighFps = 57f;
-    private const int LowWindowsToStepDown = 3;
-    private const int SevereLowWindowsToStepDown = 2;
-    private const int HighWindowsToStepUp = 5;
-    private const float HitchThreshold = 0.25f;
+    private const int LowWindowsToStepDown = 4;
+    private const int SevereLowWindowsToStepDown = 3;
+    private const int HighWindowsToStepUp = 6;
+    private const float HitchThreshold = 0.3f;
     private const float HiddenFrameLimit = 0.4f;
-    private const float ChangeCooldown = 2.0f;
+    private const float ChangeCooldown = 3.0f;
 
     private UniversalRenderPipelineAsset _urp;
     private UniversalAdditionalCameraData _camData;
@@ -81,7 +82,7 @@ public class AdaptivePerformance : MonoBehaviour
 
     private void OnApplicationFocus(bool hasFocus)
     {
-        ResetSampling(hasFocus ? 0.8f : Warmup);
+        ResetSampling(hasFocus ? 1.0f : Warmup);
     }
 
     private void OnApplicationPause(bool paused)
@@ -206,7 +207,7 @@ public class AdaptivePerformance : MonoBehaviour
         if (withCooldown)
         {
             _cooldownLeft = ChangeCooldown;
-            ResetSampling(0.4f);
+            ResetSampling(0.5f);
         }
         else
         {

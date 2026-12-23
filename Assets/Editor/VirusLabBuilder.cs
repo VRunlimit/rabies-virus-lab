@@ -335,14 +335,16 @@ public static class VirusLabBuilder
         if (exploder == null) exploder = virusRootGO.AddComponent<VirionExploder>();
         exploder.parts = new[]
         {
-            new VirionExploder.Part { target = envelopeGO.transform, offset = new Vector3(0f, 0.165f, 0f), scale = 1f },
-            new VirionExploder.Part { target = matrixGO.transform, offset = new Vector3(0.13f, -0.02f, 0f), scale = 1f },
-            new VirionExploder.Part { target = capsidGroup, offset = new Vector3(0f, -0.155f, 0f), scale = 1f },
-            new VirionExploder.Part { target = spikesGO.transform, offset = new Vector3(-0.07f, 0.02f, 0f), scale = 1f },
-            new VirionExploder.Part { target = nGO.transform, offset = new Vector3(0f, 0.078f, 0f), scale = 1f },
+            // Compact non-overlapping explosion: all parts stay close to the blue envelope,
+            // and the red L protein (polymerase) is pulled in toward the capsid group.
+            new VirionExploder.Part { target = envelopeGO.transform, offset = new Vector3(0f, 0.14f, 0f), scale = 1f },
+            new VirionExploder.Part { target = matrixGO.transform, offset = new Vector3(0.13f, -0.01f, 0f), scale = 1f },
+            new VirionExploder.Part { target = capsidGroup, offset = new Vector3(0f, -0.14f, 0f), scale = 1f },
+            new VirionExploder.Part { target = spikesGO.transform, offset = new Vector3(-0.065f, 0.035f, 0f), scale = 1f },
+            new VirionExploder.Part { target = nGO.transform, offset = new Vector3(0f, 0.075f, 0f), scale = 1f },
             new VirionExploder.Part { target = rnaGO.transform, offset = new Vector3(0f, 0f, 0f), scale = 1f },
             new VirionExploder.Part { target = pGO.transform, offset = new Vector3(-0.06f, -0.04f, 0.045f), scale = 1f },
-            new VirionExploder.Part { target = lGO.transform, offset = new Vector3(0.07f, -0.055f, 0.055f), scale = 1f }
+            new VirionExploder.Part { target = lGO.transform, offset = new Vector3(0.05f, -0.035f, 0.025f), scale = 1f }
         };
         exploder.duration = 0.7f;
         EditorUtility.SetDirty(exploder);
@@ -482,7 +484,7 @@ public static class VirusLabBuilder
         Place(controlsPanel, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-22f, -20f), new Vector2(900f, 140f));
         StyleImage(controlsPanel, panelSprite, new Color(0.018f, 0.048f, 0.046f, 0.9f), true, false);
 
-        TextMeshProUGUI controlsHint = NewTmp(controlsPanel.transform, "ControlsHint_Txt", "ЛКМ — вращать · колесо — масштаб\nНажмите на часть вируса — узнаете, что это\n1–5 — режимы · Пробел — пауза · R — сброс · F — полный экран", font, 22f, new Color(0.95f, 0.99f, 0.97f, 1f), TextAlignmentOptions.TopRight);
+        TextMeshProUGUI controlsHint = NewTmp(controlsPanel.transform, "ControlsHint_Txt", "ЛКМ — вращать · колесо — масштаб\nНажмите на часть вируса — узнаете, что это\n1–5 — режимы · R — сброс · F — полный экран", font, 22f, new Color(0.95f, 0.99f, 0.97f, 1f), TextAlignmentOptions.TopRight);
         controlsHint.lineSpacing = 6f;
         Place(controlsHint, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(-32f, -22f));
 
@@ -540,12 +542,16 @@ public static class VirusLabBuilder
         DestroyAllByName("PlaybackControls");
         GameObject playGO = new GameObject("PlaybackControls", typeof(RectTransform));
         playGO.transform.SetParent(canvasT, false);
-        Place(playGO, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 286f), new Vector2(572f, 102f));
+        Place(playGO, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 286f), new Vector2(660f, 102f));
 
         restartButton = CreateModeLikeButton(playGO.transform, "Restart_Btn", "Заново", iconRestart, smSprite, font, new Vector2(0f, 0.5f), new Vector2(24f, 0f), 252f, 78f);
         pauseButton = CreateModeLikeButton(playGO.transform, "Pause_Btn", "Пауза", iconPause, smSprite, font, new Vector2(0f, 0.5f), new Vector2(296f, 0f), 252f, 78f);
 
         pauseLabel = pauseButton.GetComponentInChildren<TextMeshProUGUI>();
+
+        DestroyAllByName("PlaybackHint_Txt");
+        TextMeshProUGUI playbackHint = NewTmp(playGO.transform, "PlaybackHint_Txt", "Пробел", font, 18f, TextMutedColor, TextAlignmentOptions.Center);
+        Place(playbackHint, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(562f, 0f), new Vector2(84f, 50f));
 
         playGO.SetActive(false);
 
