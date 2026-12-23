@@ -2205,26 +2205,6 @@ public static class VirusLabBuilder
   <canvas id=""unity-canvas"" tabindex=""-1""></canvas>
   <div id=""loading""><div>Загрузка модели…</div><div class=""bar""><div class=""fill"" id=""fill""></div></div></div>
   <div id=""error""></div>
-  <script>
-    // Cap requestAnimationFrame at ~60 FPS: on 120/144 Hz laptops WebGL otherwise renders every refresh and heats up the GPU.
-    (function () {
-      var nativeRaf = window.requestAnimationFrame.bind(window);
-      var frameMs = 1000 / 60;
-      var last = 0;
-      window.requestAnimationFrame = function (callback) {
-        return nativeRaf(function (ts) {
-          if (last === 0) { last = ts; callback(ts); return; }
-          var elapsed = ts - last;
-          if (elapsed >= frameMs - 0.5) {
-            last = ts - (elapsed % frameMs);
-            callback(ts);
-          } else {
-            window.requestAnimationFrame(callback);
-          }
-        });
-      };
-    })();
-  </script>
   <script src=""Build/WebGL.loader.js""></script>
   <script>
     var canvas = document.querySelector('#unity-canvas');

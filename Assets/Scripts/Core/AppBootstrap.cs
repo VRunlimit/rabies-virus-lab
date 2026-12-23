@@ -5,8 +5,18 @@ public class AppBootstrap : MonoBehaviour
 {
     private void Awake()
     {
-        QualitySettings.vSyncCount = 1;
-        Application.targetFrameRate = 60;
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            // Let the browser's requestAnimationFrame drive frames at the display refresh rate
+            // (60/120/144 Hz) so motion stays smooth and does not hitch on a fixed FPS limiter.
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = -1;
+        }
+        else
+        {
+            QualitySettings.vSyncCount = 1;
+            Application.targetFrameRate = 60;
+        }
         QualitySettings.antiAliasing = 0;
         QualitySettings.shadowDistance = 0f;
         QualitySettings.realtimeReflectionProbes = false;
