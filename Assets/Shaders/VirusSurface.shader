@@ -72,7 +72,7 @@ Shader "VirusLab/VirusSurface"
                 float3 n = normalize(i.normalWS);
                 float3 v = normalize(i.viewDirWS);
                 Light mainLight = GetMainLight();
-                float3 L = normalize(mainLight.direction);
+                half3 L = mainLight.direction; // already normalized by URP GetMainLight
 
                 half ndl = dot(n, L);
                 half wrap = saturate((ndl + 0.35h) / 1.35h);
@@ -80,11 +80,18 @@ Shader "VirusLab/VirusSurface"
                 half rim = pow(1.0h - saturate(dot(n, v)), _RimPower) * _RimStrength;
 
                 float3 h = normalize(L + v);
-                half specTight = pow(saturate(dot(n, h)), 64.0h) * _SpecStrength;
-                half specWide = pow(saturate(dot(n, h)), 14.0h) * _SpecStrength * 0.22h;
+                half specBase = saturate(dot(n, h));
+                half s2 = specBase * specBase;
+                half s4 = s2 * s2;
+                half s8 = s4 * s4;
+                half s16 = s8 * s8;
+                half s32 = s16 * s16;
+                // exact integer powers without pow(): x^64 and x^14
+                half specTight = (s32 * s32) * _SpecStrength;
+                half specWide = (s8 * s4 * s2) * _SpecStrength * 0.22h;
 
                 // cool studio fill from the opposite side gives the volume more shape
-                half3 fillDir = normalize(float3(-0.45h, 0.30h, -0.85h));
+                const half3 fillDir = half3(-0.4467h, 0.2978h, -0.8437h);
                 half fill = saturate(dot(n, fillDir) * 0.5h + 0.5h);
 
                 // hemisphere ambient: cool light from above, dark bounce from below

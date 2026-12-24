@@ -18,6 +18,11 @@ public class PartInteractor : MonoBehaviour
     private PartInfo _hovered;
     private PartInfo _pressedPart;
     private Vector3 _pressPosition;
+    private Vector3 _lastPointerPosition = new Vector3(-10000f, -10000f, 0f);
+    private bool _wasModeBlocked;
+    private bool _lastXRay;
+    private bool _lastSection;
+    private float _lastSectionPos = float.NaN;
 
     private static readonly int EmissionID = Shader.PropertyToID("_Emission");
 
@@ -31,6 +36,7 @@ public class PartInteractor : MonoBehaviour
     {
         SetHighlight(_hovered, false);
         _hovered = null;
+        _pressedPart = null;
     }
 
     private void Update()
@@ -38,11 +44,45 @@ public class PartInteractor : MonoBehaviour
         if (cam == null) cam = Camera.main != null ? Camera.main : FindFirstObjectByType<Camera>();
         if (cam == null) return;
 
-        bool overUI = IsPointerOverUI();
         bool canInteract = InteractionManager.Instance == null || InteractionManager.Instance.CanInteract;
-        bool blocked = overUI || !canInteract || (adsorption != null && adsorption.IsActive);
+        bool modeBlocked = !canInteract || (adsorption != null && adsorption.IsActive);
+        if (modeBlocked)
+        {
+            if (_hovered != null) SetHighlight(_hovered, false);
+            _hovered = null;
+            _pressedPart = null;
+            _wasModeBlocked = true;
+            return;
+        }
 
-        PartInfo hit = blocked ? null : RaycastPart(Input.mousePosition);
+        Vector3 mousePos = Input.mousePosition;
+        bool pointerMoved = (mousePos - _lastPointerPosition).sqrMagnitude > 0.01f;
+        bool lmbDown = Input.GetMouseButtonDown(0);
+        bool lmbUp = Input.GetMouseButtonUp(0);
+        bool pointerHeld = Input.GetMouseButton(0) || Input.GetMouseButton(1);
+        bool scrolled = Mathf.Abs(Input.mouseScrollDelta.y) > 0.001f;
+        bool viewChanged = false;
+        if (view != null)
+        {
+            viewChanged = view.XRayEnabled != _lastXRay ||
+                          view.SectionEnabled != _lastSection ||
+                          (view.SectionEnabled && Mathf.Abs(view.SectionPosition - _lastSectionPos) > 0.002f);
+        }
+        bool shouldRefresh = pointerMoved || lmbDown || lmbUp || pointerHeld || scrolled || viewChanged ||
+                             _wasModeBlocked || Input.anyKeyDown;
+        if (!shouldRefresh) return;
+
+        _lastPointerPosition = mousePos;
+        _wasModeBlocked = false;
+        if (view != null)
+        {
+            _lastXRay = view.XRayEnabled;
+            _lastSection = view.SectionEnabled;
+            _lastSectionPos = view.SectionPosition;
+        }
+
+        bool overUI = IsPointerOverUI(mousePos);
+        PartInfo hit = overUI ? null : RaycastPart(mousePos);
         if (hit != _hovered)
         {
             SetHighlight(_hovered, false);
@@ -50,16 +90,16 @@ public class PartInteractor : MonoBehaviour
             SetHighlight(_hovered, true);
         }
 
-        if (!blocked && Input.GetMouseButtonDown(0))
+        if (!overUI && lmbDown)
         {
             _pressedPart = hit;
-            _pressPosition = Input.mousePosition;
+            _pressPosition = mousePos;
         }
 
-        if (Input.GetMouseButtonUp(0) && _pressedPart != null)
+        if (lmbUp && _pressedPart != null)
         {
-            PartInfo current = blocked ? null : RaycastPart(Input.mousePosition);
-            if (current == _pressedPart && Vector3.Distance(_pressPosition, Input.mousePosition) < 10f)
+            PartInfo current = overUI ? null : hit;
+            if (current == _pressedPart && (mousePos - _pressPosition).sqrMagnitude < 100f)
             {
                 if (infoPanel != null && _pressedPart.data != null)
                 {
@@ -112,11 +152,11 @@ public class PartInteractor : MonoBehaviour
         }
     }
 
-    private bool IsPointerOverUI()
+    private bool IsPointerOverUI(Vector3 screenPosition)
     {
         if (EventSystem.current == null) return false;
         if (_pointerData == null) _pointerData = new PointerEventData(EventSystem.current);
-        _pointerData.position = Input.mousePosition;
+        _pointerData.position = screenPosition;
         UiHits.Clear();
         EventSystem.current.RaycastAll(_pointerData, UiHits);
         return UiHits.Count > 0;

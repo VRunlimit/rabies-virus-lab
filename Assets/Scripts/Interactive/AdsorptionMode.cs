@@ -61,6 +61,7 @@ public class AdsorptionMode : MonoBehaviour
     private Mesh _membraneMesh;
     private Vector3[] _membraneBaseVerts;
     private Vector3[] _membraneVerts;
+    private float[] _membraneWeights;
     private Vector3 _endosomeBaseScale;
     private Renderer _endosomeRenderer;
     private MaterialPropertyBlock _block;
@@ -119,6 +120,15 @@ public class AdsorptionMode : MonoBehaviour
             _membraneBaseVerts = _membraneMesh.vertices;
             _membraneVerts = new Vector3[_membraneBaseVerts.Length];
             System.Array.Copy(_membraneBaseVerts, _membraneVerts, _membraneBaseVerts.Length);
+            _membraneWeights = new float[_membraneBaseVerts.Length];
+            float gateRange = Mathf.Max(0.001f, -dimpleGateMinX);
+            for (int i = 0; i < _membraneBaseVerts.Length; i++)
+            {
+                Vector3 b = _membraneBaseVerts[i];
+                float d = Mathf.Sqrt(b.y * b.y + b.z * b.z);
+                float gate = Mathf.Clamp01((b.x - dimpleGateMinX) / gateRange);
+                _membraneWeights[i] = DimpleWeight(d) * gate;
+            }
         }
 
         if (endosome != null)
@@ -263,8 +273,8 @@ public class AdsorptionMode : MonoBehaviour
 
     private void Update()
     {
-        if (!IsActive) return;
-        if (_infoOpen) return;
+        if (!IsActive || _infoOpen) return;
+        if (!Input.anyKeyDown) return;
         if (Input.GetKeyDown(KeyCode.Space)) TogglePause();
     }
 
@@ -436,16 +446,12 @@ public class AdsorptionMode : MonoBehaviour
 
     private void ApplyDimple(float depth)
     {
-        if (_membraneMesh != null && _membraneBaseVerts != null)
+        if (_membraneMesh != null && _membraneBaseVerts != null && _membraneWeights != null)
         {
-            float gateRange = Mathf.Max(0.001f, -dimpleGateMinX);
             for (int i = 0; i < _membraneBaseVerts.Length; i++)
             {
                 Vector3 b = _membraneBaseVerts[i];
-                float d = Mathf.Sqrt(b.y * b.y + b.z * b.z);
-                float gate = Mathf.Clamp01((b.x - dimpleGateMinX) / gateRange);
-                float w = DimpleWeight(d) * gate;
-                _membraneVerts[i] = new Vector3(b.x - depth * w, b.y, b.z);
+                _membraneVerts[i] = new Vector3(b.x - depth * _membraneWeights[i], b.y, b.z);
             }
             _membraneMesh.vertices = _membraneVerts;
             _membraneMesh.RecalculateBounds();

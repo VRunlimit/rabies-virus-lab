@@ -84,7 +84,7 @@ public class OrbitCamera : MonoBehaviour
     {
         if (target == null) return;
 
-        if (Input.GetKeyDown(KeyCode.R)) ResetView();
+        if (Input.anyKeyDown && Input.GetKeyDown(KeyCode.R)) ResetView();
 
         bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
 

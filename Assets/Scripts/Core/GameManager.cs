@@ -60,11 +60,12 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (!_introActive && Input.GetKeyDown(KeyCode.F))
+        if (!_introActive)
         {
-            Screen.fullScreen = !Screen.fullScreen;
+            if (Input.anyKeyDown && Input.GetKeyDown(KeyCode.F)) Screen.fullScreen = !Screen.fullScreen;
+            return;
         }
-        if (!_introActive) return;
+        if (!Input.anyKeyDown && !Input.GetMouseButtonDown(0)) return;
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape) ||
             Input.GetKeyDown(KeyCode.Return) || Input.GetMouseButtonDown(0))
         {

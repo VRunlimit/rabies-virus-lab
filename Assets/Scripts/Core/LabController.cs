@@ -52,6 +52,7 @@ public class LabController : MonoBehaviour
     private void Update()
     {
         if (!_initialized) return;
+        if (!Input.anyKeyDown) return;
         if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1))
         {
             if (toggleInspect != null && !toggleInspect.isOn) toggleInspect.isOn = true;
