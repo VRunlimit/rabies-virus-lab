@@ -7,4 +7,6 @@ public class HotspotData : ScriptableObject
     public Color accentColor = Color.white;
     public Sprite icon;
     [TextArea(3, 10)] public string description;
+    [TextArea(3, 10)] public string whatText;
+    [TextArea(3, 10)] public string watchText;
 }

@@ -16,25 +16,32 @@ public class ToggleStyle : MonoBehaviour
     public Color labelNormal = new Color(0.82f, 0.88f, 0.96f, 1f);
     public Color labelActive = Color.white;
 
-    private bool _last = true;
-
     private void OnEnable()
     {
-        _last = true;
+        if (toggle != null)
+        {
+            toggle.onValueChanged.RemoveListener(OnToggleChanged);
+            toggle.onValueChanged.AddListener(OnToggleChanged);
+        }
         Apply();
     }
 
-    private void Update()
+    private void OnDisable()
     {
-        if (toggle != null && toggle.isOn != _last) Apply();
+        if (toggle != null) toggle.onValueChanged.RemoveListener(OnToggleChanged);
+    }
+
+    private void OnToggleChanged(bool state)
+    {
+        Apply();
     }
 
     private void Apply()
     {
         if (toggle == null) return;
-        _last = toggle.isOn;
-        if (background != null) background.color = _last ? backgroundActive : backgroundNormal;
-        if (icon != null) icon.color = _last ? iconActive : iconNormal;
-        if (label != null) label.color = _last ? labelActive : labelNormal;
+        bool on = toggle.isOn;
+        if (background != null) background.color = on ? backgroundActive : backgroundNormal;
+        if (icon != null) icon.color = on ? iconActive : iconNormal;
+        if (label != null) label.color = on ? labelActive : labelNormal;
     }
 }

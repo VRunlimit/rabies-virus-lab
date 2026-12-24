@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using TMPro;
@@ -83,52 +83,52 @@ public static class VirusLabBuilder
         Sprite icStage = EnsureIconSprite("icon_stage", SdStageIcon);
 
         HotspotData dEnvelope = EnsureHotspotData("Data_Envelope", "Жировая оболочка", new Color(0.40f, 0.86f, 0.72f), icEnvelope,
-            "<b><color=#8CE8CB>Простыми словами.</color></b> Вирус не строит оболочку сам — он берёт кусочек жировой мембраны клетки, в которой размножался, как будто заворачивается в чужой плащ. Эта тонкая плёнка укрывает вирус снаружи: сквозь неё наружу торчат шипы, а один конец остаётся гладким и плоским, поэтому вирус похож на пулю.\n\n" +
-            "<b><color=#8CE8CB>Почему это важно.</color></b> По-научному это липидная оболочка. Жир легко разрушают мыло, спирт и солнечный свет, поэтому вне организма вирус живёт недолго. Вот почему промыть рану с мылом — уже значит сильно снизить опасность заражения.");
+            "Вирус не строит оболочку сам: он забирает кусочек мембраны клетки, в которой размножался, и как бы заворачивается в неё. Эта тонкая жировая плёнка укрывает вирус снаружи: сквозь неё наружу торчат шипы, а один конец вириона остаётся плоским, поэтому частица похожа на пулю.",
+            "Это липидная (жировая) оболочка. Мыло, спирт и солнечный свет разрушают жиры, поэтому вне организма вирус быстро теряет активность. Вот почему промывание раны с мылом так важно: оно помогает смыть вирус и повредить его оболочку.");
 
-        HotspotData dSpike = EnsureHotspotData("Data_Spike", "Белок G — шипы", new Color(1f, 0.82f, 0.35f), icSpike,
-            "<b><color=#8CE8CB>Простыми словами.</color></b> Шип работает как ключ от конкретного замка: вирус «примеряет» его к рецепторам на поверхности клетки и цепляется только к подходящим. Так он закрепляется на клетке и запускает заражение.\n\n" +
-            "<b><color=#8CE8CB>Почему это важно.</color></b> На оболочке вируса около 400 таких белковых шипов — тримеров белка G. Внутри клетки, когда вирус оказывается в пузырьке, шипы помогают его оболочке слиться с оболочкой пузырька. Ещё именно их узнаёт иммунная система и вакцина, но шипов немного, поэтому организм замечает врага не сразу.");
+        HotspotData dSpike = EnsureHotspotData("Data_Spike", "Белок G (шипы)", new Color(1f, 0.82f, 0.35f), icSpike,
+            "Шипы на поверхности — это белок G. Он работает как ключ к конкретному замку: вирус «примеряет» шипы к рецепторам клетки и цепляется только к подходящим. Так вирус закрепляется на клетке и запускает проникновение.",
+            "На оболочке вируса около 400 шипов — по три молекулы белка G в каждом. Ими вирус узнаёт рецепторы нервных клеток, а когда оказывается внутри клетки в пузырьке, белок G помогает оболочкам слиться. Шипы также узнают антитела и вакцина, но их на поверхности немного, поэтому иммунитет замечает вирус не сразу.");
 
-        HotspotData dMatrix = EnsureHotspotData("Data_Matrix", "Слой M под оболочкой", new Color(1f, 0.6f, 0.22f), icMatrix,
-            "<b><color=#8CE8CB>Простыми словами.</color></b> Белок M — каркас палатки: он выстилает оболочку изнутри и держит форму пули, чтобы «ткань» не провисла. Эта внутренняя опора собирает все части вируса вместе и удерживает спираль РНК.\n\n" +
-            "<b><color=#8CE8CB>Почему это важно.</color></b> Слой M помогает вирусу отпочковывать новые копии от клетки и мешает заражённой клетке включить защиту. Из-за этого болезнь долго остаётся незамеченной.");
+        HotspotData dMatrix = EnsureHotspotData("Data_Matrix", "Слой M", new Color(1f, 0.6f, 0.22f), icMatrix,
+            "Белок M — внутренний каркас вируса. Он выстилает оболочку изнутри, поддерживает форму пули и удерживает внутренние компоненты на месте.",
+            "Слой M участвует в сборке новых частиц: он помогает вирусу отделяться от клетки и может мешать клеточной защите. Благодаря этому вирус дольше остаётся незамеченным.");
 
-        HotspotData dCapsid = EnsureHotspotData("Data_Capsid", "Белок N · спираль РНК", new Color(0.6f, 0.86f, 0.35f), icCapsid,
-            "<b><color=#8CE8CB>Простыми словами.</color></b> Белок N наматывается на РНК, как нитка на катушку: он плотно обхватывает наследственную инструкцию вируса и защищает её от разрушения. Получается аккуратная спираль — нуклеокапсид.\n\n" +
-            "<b><color=#8CE8CB>Почему это важно.</color></b> Одна молекула белка N закрывает примерно 9 «букв» РНК. Вирусный «копировальный аппарат» узнаёт инструкцию только в такой упаковке, поэтому без белка N вирус не может размножаться.");
+        HotspotData dCapsid = EnsureHotspotData("Data_Capsid", "Белок N (спираль РНК)", new Color(0.6f, 0.86f, 0.35f), icCapsid,
+            "Белок N плотно обхватывает РНК, как нитка — катушку, и защищает наследственную инструкцию вируса. Вместе они образуют спираль — нуклеокапсид.",
+            "Одна молекула белка N закрывает примерно девять «букв» РНК. Фермент L узнаёт инструкцию только в такой упаковке, поэтому без белка N вирус не может размножаться.");
 
-        HotspotData dRna = EnsureHotspotData("Data_RNA", "РНК — инструкция вируса", new Color(0.95f, 0.38f, 0.42f), icRna,
-            "<b><color=#8CE8CB>Простыми словами.</color></b> РНК — это инструкция по сборке вируса, записанная задом наперёд: как книга, которую обычная клетка не умеет читать. В ней примерно 12 тысяч «букв» и всего пять генов — N, P, M, G и L, по одному на каждый белок вируса.\n\n" +
-            "<b><color=#8CE8CB>Почему это важно.</color></b> Чтобы инструкция заработала, вирус приносит с собой фермент L: он переписывает её в читаемую копию, и клетка начинает производить вирусные белки.");
+        HotspotData dRna = EnsureHotspotData("Data_RNA", "РНК", new Color(0.95f, 0.38f, 0.42f), icRna,
+            "РНК — наследственная инструкция вируса, записанная задом наперёд. В ней около 12 тысяч «букв» и всего пять генов: N, P, M, G и L — по одному на каждый белок вируса.",
+            "Обычная клетка не умеет читать такую РНК. Поэтому вирус приносит с собой фермент L: он переписывает инструкцию в читаемую копию, и клетка начинает производить вирусные белки.");
 
-        HotspotData dProteinP = EnsureHotspotData("Data_ProteinP", "Белок P — помощник", new Color(0.72f, 0.55f, 1f), icProteinP,
-            "<b><color=#8CE8CB>Простыми словами.</color></b> Белок P — личный ассистент вируса: он держится рядом со спиралью РНК, помогает ферменту L копировать инструкцию и заодно выключает «сигнализацию» в заражённой клетке.\n\n" +
-            "<b><color=#8CE8CB>Почему это важно.</color></b> Эта сигнализация — интерфероны, первые молекулы тревоги. Пока белок P их блокирует, иммунная система долго не замечает заражения, и вирус успевает размножиться.");
+        HotspotData dProteinP = EnsureHotspotData("Data_ProteinP", "Белок P", new Color(0.72f, 0.55f, 1f), icProteinP,
+            "Белок P — помощник вируса. Он держится рядом со спиралью РНК, помогает белку L копировать инструкцию и блокирует сигналы тревоги в заражённой клетке.",
+            "Сигналы тревоги — интерфероны — первыми сообщают организму о заражении. Пока белок P их подавляет, иммунная система позже замечает вирус, и тот успевает размножиться.");
 
-        HotspotData dProteinL = EnsureHotspotData("Data_ProteinL", "Белок L — копировальный аппарат", new Color(0.95f, 0.32f, 0.32f), icProteinL,
-            "<b><color=#8CE8CB>Простыми словами.</color></b> Белок L — копировальный аппарат вируса: он печатает копии РНК, даже если исходная «страница» написана задом наперёд. Без него вирус не может размножиться.\n\n" +
-            "<b><color=#8CE8CB>Почему это важно.</color></b> Это самый крупный белок вируса — фермент-полимераза. Он переписывает и копирует РНК, поэтому именно на белок L учёные пытаются нацелить лекарства против бешенства.");
+        HotspotData dProteinL = EnsureHotspotData("Data_ProteinL", "Белок L", new Color(0.95f, 0.32f, 0.32f), icProteinL,
+            "Белок L — копировальный аппарат вируса. Это фермент, который переписывает РНК в читаемую копию и размножает её. Без белка L вирус не может собрать новые частицы.",
+            "Белок L — самый крупный белок вируса бешенства. Поскольку без него размножение невозможно, именно на него учёные пытаются нацелить противовирусные препараты.");
 
         Color stageAccent = new Color(0.42f, 0.95f, 0.68f);
         EnsureHotspotData("Data_Stage1", "Вирус подплывает к клетке", stageAccent, icStage,
-            "<b><color=#8CE8CB>Что происходит.</color></b> Вирус бешенства движется по нервным волокнам и приближается к поверхности нервной клетки. Его оболочка пока цела, а шипы ещё ни за что не зацепились — вирус просто дрейфует рядом.\n\n" +
-            "<b><color=#8CE8CB>На что смотреть.</color></b> Слева видна большая полупрозрачная клетка, а вирус — это продолговатая частица с жёлтыми шипами. Он подплывает к её правому краю, туда, где находятся рецепторы.");
+            "Вирус бешенства движется по нервным волокнам и приближается к поверхности нервной клетки. Его оболочка цела, шипы ещё не зацепились за рецепторы — вирус дрейфует рядом.",
+            "Слева видна большая полупрозрачная клетка, справа — продолговатый вирус с жёлтыми шипами. Следите, как он подплывает к правому краю клетки, к рецепторам.");
         EnsureHotspotData("Data_Stage2", "Вирус касается клетки", stageAccent, icStage,
-            "<b><color=#8CE8CB>Что происходит.</color></b> Вирус касается мембраны клетки и на мгновение задерживается на ней. Теперь его шипы «примеряют» рецепторы — белки на поверхности клетки — как ключ примеряют к замку.\n\n" +
-            "<b><color=#8CE8CB>На что смотреть.</color></b> Если подходящих рецепторов нет, вирус может оторваться и уплыть дальше. Если есть — начинается следующий этап: шипы связываются с рецепторами.");
+            "Вирус касается мембраны клетки и на мгновение задерживается. Шипы «примеряют» рецепторы на её поверхности, как ключ примеряют к замку.",
+            "Если подходящих рецепторов нет, вирус может оторваться и уплыть. Если рецепторы подходят, начинается следующий этап — шипы связываются с ними.");
         EnsureHotspotData("Data_Stage3", "Шипы цепляются за рецепторы", stageAccent, icStage,
-            "<b><color=#8CE8CB>Что происходит.</color></b> Белок G на концах шипов связывается с рецепторами клетки — например, с ацетилхолиновым рецептором или белком NCAM. Каждая новая связь всё прочнее удерживает вирус на поверхности.\n\n" +
-            "<b><color=#8CE8CB>На что смотреть.</color></b> Рецепторы загораются оранжевым, а в местах связывания вспыхивают зелёные огоньки. Когда связей становится достаточно, клетка уже не может стряхнуть вирус, и запускается поглощение.");
+            "Белок G на концах шипов связывается с рецепторами клетки. Каждая новая связь всё прочнее удерживает вирус на поверхности.",
+            "Рецепторы подсвечиваются оранжевым, а в местах связывания вспыхивают зелёные огоньки. Когда связей становится достаточно, клетка уже не может стряхнуть вирус, и начинается поглощение.");
         EnsureHotspotData("Data_Stage4", "Клетка обволакивает вирус", stageAccent, icStage,
-            "<b><color=#8CE8CB>Что происходит.</color></b> Клетка пытается «съесть» вирус: мембрана вдавливается внутрь и смыкается вокруг него. Так вирус оказывается внутри пузырька — эндосомы. Этот процесс называется эндоцитозом.\n\n" +
-            "<b><color=#8CE8CB>На что смотреть.</color></b> Слева на клетке появляется впадина, а вокруг вируса вырастает голубой пузырёк. Внутри него вирус по-прежнему окружён собственной оболочкой.");
+            "Клетка пытается «съесть» вирус: её мембрана вдавливается внутрь и смыкается вокруг него. Так вирус оказывается в пузырьке — эндосоме. Этот процесс называется эндоцитозом.",
+            "На клетке появляется впадина, а вокруг вируса вырастает голубой пузырёк. Внутри него вирус всё ещё окружён собственной оболочкой.");
         EnsureHotspotData("Data_Stage5", "В пузырьке становится кисло", stageAccent, icStage,
-            "<b><color=#8CE8CB>Что происходит.</color></b> Внутри эндосомы кислотность растёт. При низком pH белок G меняет форму, как пружина, и притягивает оболочку вируса к оболочке пузырька. Оболочки сливаются, и содержимое вируса выходит в клетку.\n\n" +
-            "<b><color=#8CE8CB>На что смотреть.</color></b> Включается рентген-режим: видно спираль РНК и белки внутри. Пузырёк становится оранжевым, а шипы подсвечиваются — это момент слияния оболочек.");
+            "Внутри эндосомы кислотность растёт. При низком pH белок G меняет форму, как пружина, и притягивает оболочку вируса к оболочке пузырька. Оболочки сливаются, и содержимое вируса выходит в клетку.",
+            "Виден рентгеновский слой: спираль РНК и белки внутри. Пузырёк становится оранжевым, а шипы подсвечиваются — это момент слияния оболочек.");
         EnsureHotspotData("Data_Stage6", "Спираль РНК выходит в клетку", stageAccent, icStage,
-            "<b><color=#8CE8CB>Что происходит.</color></b> Нуклеокапсид — спираль РНК, обёрнутая белком N, — выскальзывает из пузырька в цитоплазму клетки. Там белок L перепишет инструкцию РНК, и клетка начнёт производить вирусные белки.\n\n" +
-            "<b><color=#8CE8CB>На что смотреть.</color></b> Спираль РНК сдвигается влево, в глубь клетки. С этого момента клетка становится «фабрикой» вируса, а новые частицы отправятся по нервам к мозгу.");
+            "Нуклеокапсид — спираль РНК, обёрнутая белком N, — выскальзывает из пузырька в цитоплазму клетки. Там белок L перепишет инструкцию РНК, и клетка начнёт производить вирусные белки.",
+            "Спираль РНК сдвигается влево, в глубь клетки. С этого момента клетка становится «фабрикой» вируса, а новые частицы отправятся по нервам к мозгу.");
 
         InfoPanel infoPanel = UnityEngine.Object.FindFirstObjectByType<InfoPanel>(FindObjectsInactive.Include);
 
@@ -137,11 +137,11 @@ public static class VirusLabBuilder
             dEnvelope, dSpike, dMatrix, dCapsid, dRna, dProteinP, dProteinL);
 
         SetupUI(font, out Toggle tInspect, out Toggle tXRay, out Toggle tSection, out Toggle tExplode, out Toggle tAdsorption,
-            out TextMeshProUGUI statusText, out GameObject statusRoot, out Button statusButton, out Button pauseButton, out TextMeshProUGUI pauseLabel, out Button restartButton,
-            out TextMeshProUGUI hintText, out CanvasGroup fade);
+            out TextMeshProUGUI statusText, out GameObject statusRoot, out Button statusButton, out Button pauseButton, out TextMeshProUGUI pauseLabel, out Button restartButton);
 
-        WireManagers(tInspect, tXRay, tSection, tExplode, tAdsorption, statusText, statusRoot, statusButton, pauseButton, pauseLabel, restartButton, hintText, fade);
+        WireManagers(tInspect, tXRay, tSection, tExplode, tAdsorption, statusText, statusRoot, statusButton, pauseButton, pauseLabel, restartButton);
         SetupPostProcessing();
+        CleanupMissingComponents(scene);
 
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
 
@@ -408,8 +408,7 @@ public static class VirusLabBuilder
 
     private static void SetupUI(TMP_FontAsset font,
         out Toggle tInspect, out Toggle tXRay, out Toggle tSection, out Toggle tExplode, out Toggle tAdsorption,
-        out TextMeshProUGUI statusText, out GameObject statusRoot, out Button statusButton, out Button pauseButton, out TextMeshProUGUI pauseLabel, out Button restartButton,
-        out TextMeshProUGUI hintText, out CanvasGroup fadeOverlay)
+        out TextMeshProUGUI statusText, out GameObject statusRoot, out Button statusButton, out Button pauseButton, out TextMeshProUGUI pauseLabel, out Button restartButton)
     {
         GameObject canvasGO = FindObj("Canvas");
         if (canvasGO == null) throw new Exception("Canvas not found");
@@ -427,26 +426,17 @@ public static class VirusLabBuilder
         Sprite panelSprite = EnsureRoundedSprite("ui_panel", 64, 16f, 24);
         Sprite smSprite = EnsureRoundedSprite("ui_round_sm", 32, 8f, 10);
 
-        Sprite iconInspect = EnsureIconSprite("icon_inspect", (x, y) => Mathf.Min(SdRing(x, y, 64, 64, 40f, 4.5f), Mathf.Min(SdCircle(x, y, 64, 64, 12f), SdCircle(x, y, 92, 92, 6.5f))));
-        Sprite iconXray = EnsureIconSprite("icon_xray", (x, y) => Mathf.Min(SdRing(x, y, 64, 64, 44f, 4f), Mathf.Min(SdRing(x, y, 64, 64, 26f, 3.5f), SdCircle(x, y, 64, 64, 9f))));
-        Sprite iconSection = EnsureIconSprite("icon_section", (x, y) => Mathf.Min(SdRing(x, y, 64, 64, 44f, 4f), Mathf.Max(SdCircle(x, y, 64, 64, 40f), x - 62f)));
-        Sprite iconAdsorption = EnsureIconSprite("icon_adsorption", (x, y) => Mathf.Min(SdRing(x, y, 64f, -30f, 92f, 5f), Mathf.Min(SdCircle(x, y, 64f, 94f, 12f), SdSegment(x, y, 64f, 80f, 64f, 64f, 2.6f))));
-        Sprite iconExplode = EnsureIconSprite("icon_explode", (x, y) =>
-        {
-            float cx = 64f, cy = 64f, k = 30f;
-            float d = Mathf.Min(SdCircle(x, y, cx, cy, 7f),
-                Mathf.Min(Mathf.Min(SdCircle(x, y, cx - k, cy - k, 6f), SdCircle(x, y, cx + k, cy - k, 6f)),
-                          Mathf.Min(SdCircle(x, y, cx - k, cy + k, 6f), SdCircle(x, y, cx + k, cy + k, 6f))));
-            d = Mathf.Min(d, Mathf.Min(
-                Mathf.Min(SdSegment(x, y, cx - 12f, cy - 12f, cx - 22f, cy - 22f, 2.6f), SdSegment(x, y, cx + 12f, cy - 12f, cx + 22f, cy - 22f, 2.6f)),
-                Mathf.Min(SdSegment(x, y, cx - 12f, cy + 12f, cx - 22f, cy + 22f, 2.6f), SdSegment(x, y, cx + 12f, cy + 12f, cx + 22f, cy + 22f, 2.6f))));
-            return d;
-        });
+        Sprite iconInspect = EnsureIconSprite("icon_inspect", SdInspectIcon);
+        Sprite iconXray = EnsureIconSprite("icon_xray", SdXrayIcon);
+        Sprite iconSection = EnsureIconSprite("icon_section", SdSectionIcon);
+        Sprite iconAdsorption = EnsureIconSprite("icon_adsorption", SdAdsorptionIcon);
+        Sprite iconExplode = EnsureIconSprite("icon_explode", SdExplodeIcon);
         Sprite iconVirus = EnsureIconSprite("icon_virus", SdVirusIcon);
         Sprite iconMolecule = EnsureIconSprite("icon_molecule", SdMoleculeIcon);
         Sprite iconRestart = EnsureIconSprite("icon_restart", SdRestartIcon);
         Sprite iconPause = EnsureIconSprite("icon_pause", SdPauseIcon);
         Sprite iconPlay = EnsureIconSprite("icon_play", SdPlayIcon);
+        Sprite iconInfo = EnsureIconSprite("icon_info", SdInfoIcon);
 
         DestroyAllByName("ToolsPanel");
         DestroyAllByName("ModeDock");
@@ -557,157 +547,89 @@ public static class VirusLabBuilder
 
         statusGO.SetActive(false);
 
-        // ================= Intro hint =================
-        GameObject hintGO = new GameObject("IntroHint_Txt", typeof(RectTransform));
-        hintGO.transform.SetParent(canvasT, false);
-        hintText = hintGO.AddComponent<TextMeshProUGUI>();
-        if (font != null) hintText.font = font;
-        hintText.text = "ПРОБЕЛ / ESC / клик — пропустить вступление";
-        hintText.fontSize = 26f;
-        hintText.color = new Color(0.78f, 0.87f, 0.96f, 1f);
-        hintText.alignment = TextAlignmentOptions.Center;
-        hintText.raycastTarget = false;
-        Place(hintText, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 64f), new Vector2(1340f, 44f));
-        hintGO.SetActive(false);
-
-        // ================= Fade overlay =================
-        GameObject fadeGO = new GameObject("FadeOverlay", typeof(RectTransform));
-        fadeGO.transform.SetParent(canvasT, false);
-        Image fadeImg = fadeGO.AddComponent<Image>();
-        fadeImg.color = Color.black;
-        fadeImg.raycastTarget = false;
-        fadeOverlay = fadeGO.AddComponent<CanvasGroup>();
-        fadeOverlay.alpha = 1f;
-        fadeOverlay.blocksRaycasts = false;
-        Place(fadeGO, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
-        fadeGO.transform.SetAsLastSibling();
-
         // ================= Info panel =================
-        GameObject window = FindObj("InfoPanel_Window");
-        if (window != null)
+        DestroyAllByName("InfoPanel_Window");
+        GameObject window = new GameObject("InfoPanel_Window", typeof(RectTransform));
+        window.transform.SetParent(canvasT, false);
+        Place(window, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 54f), new Vector2(1320f, 690f));
+        StyleImage(window, panelSprite, new Color(0.014f, 0.044f, 0.041f, 0.96f), true, true);
+        Outline windowOutline = window.AddComponent<Outline>();
+        windowOutline.effectColor = new Color(0.36f, 0.84f, 0.70f, 0.42f);
+        windowOutline.effectDistance = new Vector2(1.5f, -1.5f);
+        CanvasGroup infoGroup = window.AddComponent<CanvasGroup>();
+        infoGroup.alpha = 0f;
+        infoGroup.blocksRaycasts = true;
+
+        Image watermark = NewImage(window.transform, "InfoWatermark", iconVirus, new Color(0.42f, 0.95f, 0.68f, 0.10f), false, false);
+        watermark.preserveAspect = true;
+        Place(watermark, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-34f, -24f), new Vector2(280f, 280f));
+
+        Image accentBar = NewImage(window.transform, "AccentBar", smSprite, AccentColor, true, false);
+        Place(accentBar, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -38f), new Vector2(4f, 24f));
+
+        TextMeshProUGUI kicker = NewTmp(window.transform, "InfoKicker_Txt", "ЧАСТЬ ВИРУСА", font, 16f, AccentColor, TextAlignmentOptions.Left);
+        kicker.characterSpacing = 8f;
+        kicker.fontStyle = FontStyles.Bold;
+        Place(kicker, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(66f, -34f), new Vector2(820f, 26f));
+
+        TextMeshProUGUI title = NewTmp(window.transform, "Title_Txt", "Заголовок", font, 42f, Color.white, TextAlignmentOptions.TopLeft);
+        title.fontStyle = FontStyles.Bold;
+        title.lineSpacing = 2f;
+        title.enableAutoSizing = false;
+        Place(title, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -66f), new Vector2(900f, 116f));
+
+        TextMeshProUGUI s1Title;
+        TextMeshProUGUI s1Text;
+        CreateInfoCard(window.transform, "InfoCard1", new Vector2(50f, -196f), new Vector2(566f, 332f), font, smSprite, out s1Title, out s1Text);
+        TextMeshProUGUI s2Title;
+        TextMeshProUGUI s2Text;
+        CreateInfoCard(window.transform, "InfoCard2", new Vector2(642f, -196f), new Vector2(566f, 332f), font, smSprite, out s2Title, out s2Text);
+
+        Image infoHintIcon = NewImage(window.transform, "InfoHintIcon", iconInfo, new Color(0.78f, 0.95f, 0.88f, 0.9f), false, false);
+        infoHintIcon.preserveAspect = true;
+        Place(infoHintIcon, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(52f, 38f), new Vector2(28f, 28f));
+
+        TextMeshProUGUI infoHint = NewTmp(window.transform, "InfoHint_Txt",
+            "Нажмите на объект, чтобы изучить его", font, 17f, TextMutedColor, TextAlignmentOptions.MidlineLeft);
+        Place(infoHint, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(92f, 36f), new Vector2(760f, 34f));
+
+        GameObject closeGO = new GameObject("Close_Btn", typeof(RectTransform));
+        closeGO.transform.SetParent(window.transform, false);
+        Place(closeGO, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-50f, 28f), new Vector2(220f, 58f));
+        Image closeBg = StyleImage(closeGO, smSprite, AccentColor, true, true);
+        Button closeBtn = closeGO.AddComponent<Button>();
+        closeBtn.targetGraphic = closeBg;
+        closeBtn.transition = Selectable.Transition.ColorTint;
+        closeBtn.navigation = new Navigation { mode = Navigation.Mode.None };
+        ColorBlock closeColors = closeBtn.colors;
+        closeColors.normalColor = Color.white;
+        closeColors.highlightedColor = new Color(1.12f, 1.12f, 1.12f, 1f);
+        closeColors.pressedColor = new Color(0.78f, 0.92f, 0.86f, 1f);
+        closeColors.selectedColor = Color.white;
+        closeColors.fadeDuration = 0.08f;
+        closeBtn.colors = closeColors;
+        TextMeshProUGUI closeLabel = NewTmp(closeGO.transform, "Label", "Понятно", font, 22f, new Color(0.015f, 0.10f, 0.075f, 1f), TextAlignmentOptions.Center);
+        closeLabel.fontStyle = FontStyles.Bold;
+        closeLabel.raycastTarget = false;
+        Place(closeLabel, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+
+        window.SetActive(false);
+
+        InfoPanel infoPanel = canvasGO.GetComponent<InfoPanel>();
+        if (infoPanel != null)
         {
-            Place(window, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 95f), new Vector2(1040f, 640f));
-            StyleImage(window, panelSprite, new Color(0.024f, 0.058f, 0.056f, 1f), true, true);
-            if (window.GetComponent<CanvasGroup>() == null) window.AddComponent<CanvasGroup>();
-
-            DestroyAllByName("AccentBar");
-            Image accentBar = NewImage(window.transform, "AccentBar", smSprite, AccentColor, true, false);
-            Place(accentBar, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -16f), new Vector2(-56f, 4f));
-
-            DestroyAllByName("InfoWatermark");
-            Image watermark = NewImage(window.transform, "InfoWatermark", iconMolecule, new Color(0.42f, 0.95f, 0.68f, 0.07f), false, false);
-            watermark.preserveAspect = true;
-            Place(watermark, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-22f, -24f), new Vector2(170f, 170f));
-
-            DestroyAllByName("InfoBadge");
-            GameObject badgeGO = new GameObject("InfoBadge", typeof(RectTransform));
-            badgeGO.transform.SetParent(window.transform, false);
-            Place(badgeGO, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(56f, -46f), new Vector2(72f, 72f));
-            Image badgeBg = StyleImage(badgeGO, smSprite, new Color(0.42f, 0.95f, 0.68f, 0.22f), true, false);
-            Image badgeIcon = NewImage(badgeGO.transform, "Icon", iconVirus, new Color(1f, 1f, 1f, 0.96f), false, false);
-            badgeIcon.preserveAspect = true;
-            Place(badgeIcon, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(44f, 44f));
-
-            DestroyAllByName("InfoKicker_Txt");
-            TextMeshProUGUI kicker = NewTmp(window.transform, "InfoKicker_Txt", "ЧАСТЬ ВИРУСА", font, 15f, AccentColor, TextAlignmentOptions.Left);
-            kicker.characterSpacing = 8f;
-            Place(kicker, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(150f, -50f), new Vector2(700f, 20f));
-
-            GameObject titleGO = FindObj("Title_Txt");
-            if (titleGO != null)
-            {
-                TextMeshProUGUI tmp = titleGO.GetComponent<TextMeshProUGUI>();
-                if (tmp != null)
-                {
-                    if (font != null) tmp.font = font;
-                    tmp.fontSize = 40f;
-                    tmp.fontStyle = FontStyles.Bold;
-                    tmp.color = Color.white;
-                    tmp.alignment = TextAlignmentOptions.Left;
-                    tmp.raycastTarget = false;
-                    tmp.text = "Заголовок";
-                    EditorUtility.SetDirty(tmp);
-                }
-                Place(titleGO, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(150f, -72f), new Vector2(800f, 52f));
-            }
-
-            DestroyAllByName("InfoDivider");
-            Image divider = NewImage(window.transform, "InfoDivider", smSprite, new Color(0.42f, 0.95f, 0.68f, 0.22f), true, false);
-            Place(divider, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -140f), new Vector2(-112f, 2f));
-
-            GameObject descGO = FindObj("Desc_Txt");
-            if (descGO != null)
-            {
-                TextMeshProUGUI tmp = descGO.GetComponent<TextMeshProUGUI>();
-                if (tmp != null)
-                {
-                    if (font != null) tmp.font = font;
-                    tmp.fontSize = 26f;
-                    tmp.color = Color.white;
-                    tmp.alignment = TextAlignmentOptions.TopLeft;
-                    tmp.lineSpacing = 14f;
-                    tmp.richText = true;
-                    tmp.textWrappingMode = TextWrappingModes.Normal;
-                    tmp.raycastTarget = false;
-                    tmp.text = "";
-                    EditorUtility.SetDirty(tmp);
-                }
-                Place(descGO, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(56f, -160f), new Vector2(928f, 396f));
-            }
-
-            DestroyAllByName("InfoHint_Txt");
-            TextMeshProUGUI infoHint = NewTmp(window.transform, "InfoHint_Txt",
-                "Нажмите на другую часть вируса или закройте окно (Esc)", font, 18f, TextMutedColor, TextAlignmentOptions.BottomLeft);
-            Place(infoHint, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(56f, 28f), new Vector2(660f, 24f));
-
-            GameObject closeGO = FindObj("Close_Btn");
-            if (closeGO != null)
-            {
-                Place(closeGO, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-40f, 26f), new Vector2(156f, 46f));
-                StyleImage(closeGO, smSprite, new Color(0.11f, 0.42f, 0.33f, 1f), true, true);
-                Button btn = closeGO.GetComponent<Button>();
-                if (btn != null)
-                {
-                    ColorBlock cb = btn.colors;
-                    cb.normalColor = Color.white;
-                    cb.highlightedColor = new Color(0.78f, 1f, 0.9f, 1f);
-                    cb.pressedColor = new Color(0.62f, 0.9f, 0.78f, 1f);
-                    cb.selectedColor = Color.white;
-                    cb.fadeDuration = 0.08f;
-                    btn.colors = cb;
-                    btn.targetGraphic = closeGO.GetComponent<Image>();
-                }
-                Transform textChild = closeGO.transform.Find("Text (TMP)");
-                if (textChild != null)
-                {
-                    TextMeshProUGUI tmp = textChild.GetComponent<TextMeshProUGUI>();
-                    if (tmp != null)
-                    {
-                        if (font != null) tmp.font = font;
-                        tmp.text = "Закрыть";
-                        tmp.fontSize = 20f;
-                        tmp.color = Color.white;
-                        tmp.alignment = TextAlignmentOptions.Center;
-                        tmp.raycastTarget = false;
-                        EditorUtility.SetDirty(tmp);
-                    }
-                }
-            }
-            window.SetActive(false);
-
-            InfoPanel infoPanel = canvasGO.GetComponent<InfoPanel>();
-            if (infoPanel != null)
-            {
-                infoPanel.titleText = titleGO != null ? titleGO.GetComponent<TextMeshProUGUI>() : null;
-                infoPanel.descriptionText = descGO != null ? descGO.GetComponent<TextMeshProUGUI>() : null;
-                infoPanel.closeButton = closeGO != null ? closeGO.GetComponent<Button>() : null;
-                infoPanel.panelRoot = window;
-                infoPanel.accentBar = accentBar;
-                infoPanel.kickerText = kicker;
-                infoPanel.badgeBackground = badgeBg;
-                infoPanel.badgeIcon = badgeIcon;
-                EditorUtility.SetDirty(infoPanel);
-            }
+            infoPanel.panelRoot = window;
+            infoPanel.titleText = title;
+            infoPanel.section1Title = s1Title;
+            infoPanel.section1Text = s1Text;
+            infoPanel.section2Title = s2Title;
+            infoPanel.section2Text = s2Text;
+            infoPanel.hintText = infoHint;
+            infoPanel.closeButton = closeBtn;
+            infoPanel.closeLabel = closeLabel;
+            infoPanel.accentBar = accentBar;
+            infoPanel.kickerText = kicker;
+            EditorUtility.SetDirty(infoPanel);
         }
 
         UIManager ui = canvasGO.GetComponent<UIManager>();
@@ -718,6 +640,94 @@ public static class VirusLabBuilder
             ui.stepDots = dots.ToArray();
             EditorUtility.SetDirty(ui);
         }
+    }
+
+    private static void CreateInfoCard(Transform parent, string name, Vector2 pos, Vector2 size, TMP_FontAsset font, Sprite bgSprite,
+        out TextMeshProUGUI heading, out TextMeshProUGUI body)
+    {
+        GameObject card = new GameObject(name, typeof(RectTransform));
+        card.transform.SetParent(parent, false);
+        Place(card, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), pos, size);
+        StyleImage(card, bgSprite, new Color(0.032f, 0.092f, 0.084f, 0.92f), true, false);
+        Outline outline = card.AddComponent<Outline>();
+        outline.effectColor = new Color(0.34f, 0.80f, 0.66f, 0.32f);
+        outline.effectDistance = new Vector2(1.2f, -1.2f);
+
+        heading = NewTmp(card.transform, "Heading", "", font, 22f, AccentColor, TextAlignmentOptions.TopLeft);
+        heading.fontStyle = FontStyles.Bold;
+        heading.raycastTarget = false;
+        Place(heading, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -20f), new Vector2(size.x - 48f, 32f));
+
+        body = NewTmp(card.transform, "Body", "", font, 20f, TextMainColor, TextAlignmentOptions.TopLeft);
+        body.lineSpacing = 8f;
+        body.enableAutoSizing = false;
+        body.raycastTarget = false;
+        Place(body, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -62f), new Vector2(size.x - 48f, size.y - 86f));
+    }
+
+    private static float SdInspectIcon(float x, float y)
+    {
+        float d = SdRing(x, y, 64f, 64f, 32f, 4.2f);
+        d = Mathf.Min(d, SdCircle(x, y, 64f, 64f, 8f));
+        d = Mathf.Min(d, SdSegment(x, y, 64f, 20f, 64f, 34f, 4f));
+        d = Mathf.Min(d, SdSegment(x, y, 64f, 94f, 64f, 108f, 4f));
+        d = Mathf.Min(d, SdSegment(x, y, 20f, 64f, 34f, 64f, 4f));
+        d = Mathf.Min(d, SdSegment(x, y, 94f, 64f, 108f, 64f, 4f));
+        return d;
+    }
+
+    private static float SdXrayIcon(float x, float y)
+    {
+        float d = SdRing(x, y, 64f, 64f, 38f, 4.5f);
+        d = Mathf.Min(d, SdRing(x, y, 64f, 64f, 21f, 3.8f));
+        d = Mathf.Min(d, SdCircle(x, y, 64f, 64f, 6.5f));
+        return d;
+    }
+
+    private static float SdSectionIcon(float x, float y)
+    {
+        float d = SdRing(x, y, 64f, 64f, 40f, 4.5f);
+        float leftHalf = Mathf.Max(SdCircle(x, y, 64f, 64f, 31f), x - 63f);
+        return Mathf.Min(d, leftHalf);
+    }
+
+    private static float SdAdsorptionIcon(float x, float y)
+    {
+        float d = SdCircle(x, y, 64f, 24f, 9.5f);
+        d = Mathf.Min(d, SdCircle(x, y, 64f, 64f, 7.5f));
+        d = Mathf.Min(d, SdCircle(x, y, 28f, 100f, 9.5f));
+        d = Mathf.Min(d, SdCircle(x, y, 100f, 100f, 9.5f));
+        d = Mathf.Min(d, SdSegment(x, y, 64f, 33f, 64f, 57f, 4.2f));
+        d = Mathf.Min(d, SdSegment(x, y, 60f, 68f, 34f, 93f, 4.2f));
+        d = Mathf.Min(d, SdSegment(x, y, 68f, 68f, 94f, 93f, 4.2f));
+        return d;
+    }
+
+    private static float SdDiagonalArrow(float x, float y, float sx, float sy)
+    {
+        float tx = 64f + sx * 36f;
+        float ty = 64f + sy * 36f;
+        float d = SdSegment(x, y, 64f + sx * 12f, 64f + sy * 12f, tx, ty, 4.2f);
+        d = Mathf.Min(d, SdSegment(x, y, tx, ty, 64f + sx * 20f, ty, 4.2f));
+        d = Mathf.Min(d, SdSegment(x, y, tx, ty, tx, 64f + sy * 20f, 4.2f));
+        return d;
+    }
+
+    private static float SdExplodeIcon(float x, float y)
+    {
+        float a = SdDiagonalArrow(x, y, 1f, 1f);
+        a = Mathf.Min(a, SdDiagonalArrow(x, y, 1f, -1f));
+        a = Mathf.Min(a, SdDiagonalArrow(x, y, -1f, 1f));
+        a = Mathf.Min(a, SdDiagonalArrow(x, y, -1f, -1f));
+        return a;
+    }
+
+    private static float SdInfoIcon(float x, float y)
+    {
+        float d = SdRing(x, y, 64f, 64f, 40f, 4.5f);
+        d = Mathf.Min(d, SdCircle(x, y, 64f, 42f, 6.5f));
+        d = Mathf.Min(d, SdSegment(x, y, 64f, 58f, 64f, 90f, 5f));
+        return d;
     }
 
     private static float SdVirusIcon(float x, float y)
@@ -981,38 +991,20 @@ public static class VirusLabBuilder
     // ------------------------------------------------------------------ managers / camera
 
     private static void WireManagers(Toggle tInspect, Toggle tXRay, Toggle tSection, Toggle tExplode, Toggle tAdsorption,
-        TextMeshProUGUI statusText, GameObject statusRoot, Button statusButton, Button pauseButton, TextMeshProUGUI pauseLabel, Button restartButton,
-        TextMeshProUGUI hintText, CanvasGroup fade)
+        TextMeshProUGUI statusText, GameObject statusRoot, Button statusButton, Button pauseButton, TextMeshProUGUI pauseLabel, Button restartButton)
     {
         GameObject managers = FindObj("_Managers");
         if (managers == null) throw new Exception("_Managers not found");
         GameObjectUtility.RemoveMonoBehavioursWithMissingScript(managers);
 
         GameManager gm = managers.GetComponent<GameManager>();
-        CameraIntroFly intro = UnityEngine.Object.FindFirstObjectByType<CameraIntroFly>(FindObjectsInactive.Include);
         OrbitCamera orbit = UnityEngine.Object.FindFirstObjectByType<OrbitCamera>(FindObjectsInactive.Include);
-        DoctorNarrator doctor = UnityEngine.Object.FindFirstObjectByType<DoctorNarrator>(FindObjectsInactive.Include);
 
         if (gm != null)
         {
-            gm.cameraIntro = intro;
             gm.playerCamera = orbit;
-            gm.doctorNarrator = doctor;
             gm.toolPanel = FindObj("ModeDock");
-            gm.introHint = hintText;
-            gm.fadeOverlay = fade;
             EditorUtility.SetDirty(gm);
-        }
-
-        if (intro != null)
-        {
-            intro.lookTarget = FindObj("Virus_Root").transform;
-            intro.viewDirection = new Vector3(-0.07f, 0.07f, -1f);
-            intro.endDistance = 0.45f;
-            intro.startDistanceFactor = 1.9f;
-            intro.heightOffset = 0.12f;
-            intro.duration = 1.9f;
-            EditorUtility.SetDirty(intro);
         }
 
         if (orbit != null)
@@ -1032,8 +1024,6 @@ public static class VirusLabBuilder
         AdaptivePerformance perf = managers.GetComponent<AdaptivePerformance>();
         if (perf == null) perf = managers.AddComponent<AdaptivePerformance>();
         EditorUtility.SetDirty(perf);
-
-        if (doctor != null) EditorUtility.SetDirty(doctor);
 
         GameObject virusRoot = FindObj("Virus_Root");
         LabController lab = managers.GetComponent<LabController>();
@@ -1500,7 +1490,7 @@ public static class VirusLabBuilder
         AssetDatabase.SaveAssets();
     }
 
-    private static HotspotData EnsureHotspotData(string name, string title, Color accent, Sprite icon, string description)
+    private static HotspotData EnsureHotspotData(string name, string title, Color accent, Sprite icon, string whatText, string watchText)
     {
         string path = DataDir + "/" + name + ".asset";
         HotspotData data = AssetDatabase.LoadAssetAtPath<HotspotData>(path);
@@ -1512,9 +1502,20 @@ public static class VirusLabBuilder
         data.title = title;
         data.accentColor = accent;
         data.icon = icon;
-        data.description = description;
+        data.whatText = whatText;
+        data.watchText = watchText;
+        data.description = whatText + "\n\n" + watchText;
         EditorUtility.SetDirty(data);
         return data;
+    }
+
+    private static void CleanupMissingComponents(Scene scene)
+    {
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+                GameObjectUtility.RemoveMonoBehavioursWithMissingScript(t.gameObject);
+        }
     }
 
     private static TMP_FontAsset EnsureCyrillicFont()

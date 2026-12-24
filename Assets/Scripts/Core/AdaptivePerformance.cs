@@ -7,27 +7,24 @@ public class AdaptivePerformance : MonoBehaviour
     private struct QualityState
     {
         public float scale;
-        public bool post;
 
-        public QualityState(float scale, bool post)
+        public QualityState(float scale)
         {
             this.scale = scale;
-            this.post = post;
         }
     }
 
-    // Gentle ladder: the first steps only trim 5-10% of the render resolution,
-    // so the image stays sharp during normal inspection. Post-processing is
-    // disabled only at the lowest states.
+    // Gentle ladder: only render resolution is reduced; post-processing stays on
+    // permanently so overall brightness never changes mid-session.
     private static readonly QualityState[] States =
     {
-        new QualityState(1.00f, true),
-        new QualityState(0.95f, true),
-        new QualityState(0.90f, true),
-        new QualityState(0.85f, true),
-        new QualityState(0.80f, false),
-        new QualityState(0.72f, false),
-        new QualityState(0.64f, false)
+        new QualityState(1.00f),
+        new QualityState(0.95f),
+        new QualityState(0.90f),
+        new QualityState(0.85f),
+        new QualityState(0.80f),
+        new QualityState(0.72f),
+        new QualityState(0.64f)
     };
 
     // Never start below full resolution; quality is reduced only after sustained low FPS.
@@ -45,7 +42,6 @@ public class AdaptivePerformance : MonoBehaviour
     private const float ChangeCooldown = 3.0f;
 
     private UniversalRenderPipelineAsset _urp;
-    private UniversalAdditionalCameraData _camData;
     private int _state = StartState;
     private bool _logPerf;
     private float _warmupLeft = Warmup;
@@ -58,7 +54,6 @@ public class AdaptivePerformance : MonoBehaviour
 
     public int StateIndex => _state;
     public float CurrentScale => _urp != null ? _urp.renderScale : States[_state].scale;
-    public bool PostProcessingEnabled => States[_state].post;
 
     private void Awake()
     {
@@ -70,9 +65,6 @@ public class AdaptivePerformance : MonoBehaviour
 
         _urp = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
         if (_urp == null) _urp = QualitySettings.renderPipeline as UniversalRenderPipelineAsset;
-
-        Camera cam = Camera.main != null ? Camera.main : FindFirstObjectByType<Camera>();
-        if (cam != null) _camData = cam.GetComponent<UniversalAdditionalCameraData>();
 
         string url = Application.absoluteURL;
         _logPerf = !string.IsNullOrEmpty(url) && (url.Contains("perf") || url.Contains("fps"));
@@ -149,8 +141,8 @@ public class AdaptivePerformance : MonoBehaviour
         if (_logPerf)
         {
             Debug.Log("[Perf] fps=" + fps.ToString("0.0") + " worstMs=" + (worst * 1000f).ToString("0") +
-                      " scale=" + CurrentScale.ToString("0.00") + " post=" + (PostProcessingEnabled ? "on" : "off") +
-                      " state=" + _state + " res=" + Screen.width + "x" + Screen.height + (dirty ? " hitch" : ""));
+                      " scale=" + CurrentScale.ToString("0.00") + " state=" + _state +
+                      " res=" + Screen.width + "x" + Screen.height + (dirty ? " hitch" : ""));
         }
     }
 
@@ -203,7 +195,6 @@ public class AdaptivePerformance : MonoBehaviour
         _state = index;
         QualityState state = States[index];
         if (_urp != null) _urp.renderScale = state.scale;
-        if (_camData != null) _camData.renderPostProcessing = state.post;
         if (withCooldown)
         {
             _cooldownLeft = ChangeCooldown;

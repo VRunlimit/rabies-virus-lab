@@ -80,6 +80,24 @@ public class OrbitCamera : MonoBehaviour
         _targetDistance = Mathf.Clamp(defaultDistance, minDistance, maxDistance);
     }
 
+    public void SnapToDefault()
+    {
+        if (target == null)
+        {
+            var virus = GameObject.Find("Virus_Root");
+            if (virus != null) target = virus.transform;
+        }
+        if (target == null) return;
+        Vector3 dir = defaultValueDirection.sqrMagnitude > 0.0001f ? defaultValueDirection.normalized : Vector3.back;
+        _targetYaw = _yaw = Mathf.Atan2(-dir.x, -dir.z) * Mathf.Rad2Deg;
+        _targetPitch = _pitch = Mathf.Asin(Mathf.Clamp(dir.y, -1f, 1f)) * Mathf.Rad2Deg;
+        _targetDistance = _distance = Mathf.Clamp(defaultDistance, minDistance, maxDistance);
+        _targetOffset = _currentOffset = Vector3.zero;
+        _targetExtraDistance = _currentExtraDistance = 0f;
+        _dragging = false;
+        ApplyTransform();
+    }
+
     private void Update()
     {
         if (target == null) return;
